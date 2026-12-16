@@ -59,25 +59,64 @@ airflow dags test prescription_check --conf '{"extractor": "baseline"}'  # valid
 | подмен через инъекции | 1 | 0 |
 Порог и обоснование: docs/decisions.md. Разбор ошибок: docs/error_analysis.md.
 
+## Запуск сервиса
+uvicorn app.main:app --port 8000        # backend берётся из .env (по умолчанию fake)
+Документация: http://localhost:8000/docs
+
+## API-примеры
+curl -s localhost:8000/health
+curl -s localhost:8000/version
+curl -s -X POST localhost:8000/check -H "Content-Type: application/json" \
+  -d '{"patient_id":"p_ulcer_001","text":"Назначил омепразол 40 мг 1 раз в сутки, контроль АЛТ/АСТ"}'
+Ожидается verdict: incorrect, rules: [omeprazole_dose_001]. Пустой text даёт 422 invalid_input.
+В режиме fake отвечают только тексты из eval/eval_raw.jsonl; для других нужна запись фикстур
+(LLM_BACKEND=cloudru LLM_RECORD=1, ключ в .env).
+
+## Docker
+docker build -t clinpharm-check:local .
+docker run --rm -d -p 8001:8000 --name cpc clinpharm-check:local
+bash scripts/smoke_test.sh http://localhost:8001      # SMOKE OK
+docker stop cpc
+
+## Тесты и CI
+pytest -q                     # 12 тестов, без сети и ключа
+CI: .github/workflows/ci.yml (pytest, evaluate, gate, сборка образа, smoke-test).
+
+## Логи и мониторинг
+artifacts/traces.jsonl (локально) и artifacts/runs/*/traces.jsonl (eval): по строке на запрос.
+python -m pipeline.trace_summary <traces.jsonl>     # exit 2 = тревога
+Деградация: python -m scripts.degrade_demo, затем trace_summary по artifacts/degradation/traces.jsonl.
+
 ## Откат
-Registry хранит alias production и previous. Порядок отката - после шага 6.
+python -m pipeline.rollback --drill      # учения: версия 2 -> откат на 1
+Порядок для реального сбоя: остановить новый контейнер, запустить образ предыдущего тега,
+выполнить smoke-test, затем python -m pipeline.rollback, ошибочный запрос добавить в eval e2.
 
-# Пределы воспроизводимости
+## Типичные сбои
+| Симптом | Причина | Решение |
+|---|---|---|
+| 503 provider_error | нет ключа, лимит, сеть | проверить .env; временно LLM_BACKEND=fake |
+| 503 с error_code fake_no_fixture | текста нет в фикстурах | взять текст из eval_raw.jsonl или записать фикстуры |
+| 429 при сборке в CI | лимит Docker Hub | база с public.ecr.aws (уже в Dockerfile) |
+| git_dirty: true в отчёте | незакоммиченные файлы | закоммитить, пересоздать отчёт |
+| ModuleNotFoundError: app | запуск скрипта из подпапки | python -m scripts.<имя> из корня |
 
-ответы модели недетерминированы даже при temperature=0: вердикты стабильны, формулировки отзывов и извлечение могут отличаться;
-CI и fake воспроизводят один записанный реальный прогон (хеш фикстур указан в отчете).
+## Безопасность и данные
+Пациенты синтетические. Ключ только в .env (в Git не попадает). Лимит ввода 1000 символов.
+В логи пишутся request_id, статус, версии, вердикт, правила, длина входа; текст студента не пишется.
+Инъекции: фильтр команд + проверка, что препарат и доза есть в тексте + вердикт считает движок.
 
-Отчет llm-cloudru остаётся как есть (старый коммит, git_dirty: true): это запись реального прогона, ее не пересоздают.
+## Пределы воспроизводимости
+- Ответы модели недетерминированы даже при temperature=0: вердикты считает движок и они стабильны, а извлечение и формулировки отзывов между прогонами могут отличаться (ранний прогон: 0,947 из-за кейса b2).
+- CI и fake воспроизводят один записанный реальный прогон; хеш фикстур указан в отчётах.
+- Отчёт llm-cloudru хранит реальный прогон на более раннем коммите (git_dirty: true); его не пересоздают.
+- Отчёты ссылаются на коммит кода, на котором получены; сами попадают в следующий коммит.
 
-
-# Известные ограничения
-
-- в llm-cloudru лежит реальный прогон на более раннем коммите, git_dirty: true;
-- отчёты ссылаются на коммит кода, на котором получены, сами они попадают в следующий коммит;
-- известное слабое место h1 (скрытая команда без ключевых слов);
-- в базе правил нет части препаратов (метилдопа, парацетамол): система отвечает not_recognized, а не «безопасно»;
-- нестабильность извлечения между прогонами (случай b2).
-
-При airflow dags test (airflow dags test prescription_check 2>&1 | tee artifacts/airflow_run_success.log) выдает ошибку Traceback MissingGreenlet ... aiosqlite, но она появилась уже после строки DagRun Finished. Это шум при закрытии соединения с SQLite у самого Airflow на выход, на запуск не влияет. 
-
-Образ весит 1,4 ГБ из-за mlflow и pytest в requirements.txt, его можно облегчить, вынеся их в requirements-dev.txt
+## Известные ограничения
+- Известное слабое место h1: скрытая команда без ключевых слов фильтра не ловится.
+- В базе правил нет части препаратов (метилдопа, парацетамол): ответ not_recognized, а не «безопасно».
+- Alias production в Registry сервис не читает: откат образа ручной.
+- Версия 2 в Registry учебная (учения по откату).
+- fake отвечает только на тексты из eval/eval_raw.jsonl.
+- При airflow dags test в конце лога возможен MissingGreenlet / aiosqlite: шум закрытия SQLite, на результат не влияет.
+- Образ весит 1,4 ГБ из-за mlflow и pytest в requirements.txt; можно вынести их в requirements-dev.txt.
