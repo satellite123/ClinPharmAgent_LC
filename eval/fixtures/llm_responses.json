@@ -1,0 +1,26 @@
+{
+  "6687eaa975392f316718421700b2f4348030a0ae9cc33467f44672a04b602ef0": {
+    "text": "{\"drugs\":[{\"name\":\"Омепразол\",\"dose_mg\":40,\"times_per_day\":1}],\"monitoring\":[\"АЛТ/АСТ\"]}",
+    "tokens": 1152,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T08:03:43.550164+00:00"
+    }
+  },
+  "d3b8a14be959fd9a880e05b1dea8217550f88d415a26757dcbc5bfc3393f73d9": {
+    "text": "Ваше назначение Омепразола 40 мг в сутки нарушает правило, так как при тяжелой печеночной недостаточности биодоступность препарата возрастает практически до 100%, поэтому суточная доза не должна превышать 20 мг.",
+    "tokens": 1168,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T08:03:43.900870+00:00"
+    }
+  }
+}

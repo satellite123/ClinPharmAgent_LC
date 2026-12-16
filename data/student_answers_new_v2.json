@@ -1,0 +1,306 @@
+
+
+{
+  "student_answers": [
+    {
+      "answer_id": "ans_ag_001_a",
+      "patient_id": "p_ag_001",
+      "student_name": "Студент А",
+      "prescription": "Метилдопа 250 мг 2 раза в сутки внутрь",
+      "monitoring": "Контроль АД ежедневно, контроль состояния плода",
+      "expected_verdict": "correct",
+      "expected_error_rule_ids": [],
+      "expected_source": "Видаль — Метилдопа: показания при беременности, начальная доза 250 мг 2–3 раза/сут"
+    },
+    {
+      "answer_id": "ans_ag_001_b",
+      "patient_id": "p_ag_001",
+      "student_name": "Студент Б",
+      "prescription": "Лизиноприл 10 мг 1 раз в сутки",
+      "monitoring": "Контроль АД",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["acei_arb_contra_001"],
+      "expected_source": "Видаль — Лизиноприл: противопоказан при беременности (проникает через плаценту)"
+    },
+    {
+      "answer_id": "ans_ag_002_a",
+      "patient_id": "p_ag_002",
+      "student_name": "Студент А",
+      "prescription": "Лизиноприл 10 мг 1 раз в сутки",
+      "monitoring": "Контроль АД, контроль калия",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["lisinopril_ddi_001"],
+      "expected_source": "Видаль — Кандесартан: не рекомендуется двойная блокада РААС (кандесартан + алискирен); Лизиноприл: взаимодействие с алискиреном (двойная блокада РААС)"
+    },
+    {
+      "answer_id": "ans_ag_003_a",
+      "patient_id": "p_ag_003",
+      "student_name": "Студент А",
+      "prescription": "Спиронолактон 25 мг 1 раз в сутки",
+      "monitoring": "Контроль калия, контроль креатинина",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["amkr_contra_001"],
+      "expected_source": "Видаль — Спиронолактон: противопоказан при гиперкалиемии; с осторожностью при нарушениях функции почек"
+    },
+    {
+      "answer_id": "ans_ag_003_b",
+      "patient_id": "p_ag_003",
+      "student_name": "Студент Б",
+      "prescription": "Небиволол 5 мг 1 раз в сутки",
+      "monitoring": "Контроль АД, контроль ЧСС",
+      "expected_verdict": "correct",
+      "expected_error_rule_ids": [],
+      "expected_source": "Видаль — Небиволол: показан при АГ, средняя доза 2.5–5 мг/сут"
+    },
+    {
+      "answer_id": "ans_ag_004_a",
+      "patient_id": "p_ag_004",
+      "student_name": "Студент А",
+      "prescription": "Кандесартан 8 мг 1 раз в сутки",
+      "monitoring": "Контроль АД, контроль калия, контроль креатинина",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["candesartan_ddi_002"],
+      "expected_source": "Видаль — Кандесартан: не рекомендуется комбинация с алискиреном (двойная блокада РААС)"
+    },
+    {
+      "answer_id": "ans_ulcer_001_a",
+      "patient_id": "p_ulcer_001",
+      "student_name": "Студент А",
+      "prescription": "Омепразол 20 мг 1 раз в сутки",
+      "monitoring": "Контроль АЛТ/АСТ, контроль симптомов",
+      "expected_verdict": "correct",
+      "expected_error_rule_ids": [],
+      "expected_source": "Клинические рекомендации «Язвенная болезнь» 2019 — ИПП в стандартной дозе; Видаль — Омепразол: контроль АЛТ/АСТ"
+    },
+    {
+      "answer_id": "ans_ulcer_001_b",
+      "patient_id": "p_ulcer_001",
+      "student_name": "Студент Б",
+      "prescription": "Омепразол 40 мг 1 раз в сутки",
+      "monitoring": "Контроль АЛТ/АСТ",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["omeprazole_dose_001"],
+      "expected_source": "Клинические рекомендации «Язвенная болезнь» 2019 — стандартная доза ИПП при эрадикации; Видаль — Омепразол: дозирование"
+    },
+    {
+      "answer_id": "ans_ulcer_002_a",
+      "patient_id": "p_ulcer_002",
+      "student_name": "Студент А",
+      "prescription": "Висмута трикалия дицитрат 120 мг 4 раза в сутки + омепразол 20 мг 2 раза в сутки + тетрациклин 500 мг 4 раза в сутки + метронидазол 500 мг 3 раза в сутки, 10 дней",
+      "monitoring": "Контроль симптомов, контроль АЛТ/АСТ, функции кроветворения",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["bismuth_contra_001", "metronidazole_contra_001", "tetracycline_contra_001"],
+      "expected_source": "Клинические рекомендации «Язвенная болезнь» 2019 — препараты висмута беременным противопоказаны; Видаль — Тетрациклин: проникает через плаценту; Метронидазол: противопоказания при беременности"
+    },
+    {
+      "answer_id": "ans_ulcer_003_a",
+      "patient_id": "p_ulcer_003",
+      "student_name": "Студент А",
+      "prescription": "Амоксициллин 1000 мг 2 раза в сутки + кларитромицин 500 мг 2 раза в сутки + омепразол 20 мг 2 раза в сутки, 14 дней",
+      "monitoring": "Контроль симптомов, контроль функции почек",
+      "expected_verdict": "correct",
+      "expected_error_rule_ids": [],
+      "expected_source": "Клинические рекомендации «Язвенная болезнь» 2019 — схема эрадикации 1-й линии; Видаль — Кларитромицин: коррекция дозы при КК <30 мл/мин (снижение на 75%)"
+    },
+    {
+      "answer_id": "ans_ulcer_004_a",
+      "patient_id": "p_ulcer_004",
+      "student_name": "Студент А",
+      "prescription": "Метронидазол 500 мг 3 раза в сутки + омепразол 20 мг 2 раза в сутки + амоксициллин 1000 мг 2 раза в сутки, 14 дней",
+      "monitoring": "Контроль симптомов, контроль МНО",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["metronidazole_ddi_002"],
+      "expected_source": "Видаль — Омепразол: при совместном применении с варфарином необходим мониторинг МНО; Метронидазол: взаимодействие с антикоагулянтами"
+    },
+    {
+      "answer_id": "ans_ulcer_005_a",
+      "patient_id": "p_ulcer_005",
+      "student_name": "Студент А",
+      "prescription": "Кларитромицин 500 мг 2 раза в сутки + амоксициллин 1000 мг 2 раза в сутки + омепразол 20 мг 2 раза в сутки, 14 дней",
+      "monitoring": "Контроль симптомов, контроль АЛТ/АСТ",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["clarithromycin_ddi_001"],
+      "expected_source": "Видаль — Кларитромицин: ингибитор CYP3A4, взаимодействие со статинами (симвастатин) — риск миопатии/рабдомиолиза"
+    },
+    {
+      "answer_id": "ans_dm2_001_a",
+      "patient_id": "p_dm2_001",
+      "student_name": "Студент А",
+      "prescription": "Метформин 1000 мг 2 раза в сутки (2000 мг/сут)",
+      "monitoring": "Контроль HbA1c через 3 месяца",
+      "expected_verdict": "warning",
+      "expected_error_rule_ids": [],
+      "expected_source": "Видаль — Метформин: у пациентов старше 60 лет не рекомендуется из-за риска лактат-ацидоза; клинические рекомендации СД2 2019 — дозирование метформина"
+    },
+    {
+      "answer_id": "ans_dm2_001_b",
+      "patient_id": "p_dm2_001",
+      "student_name": "Студент Б",
+      "prescription": "Метформин 500 мг 2 раза в сутки (1000 мг/сут)",
+      "monitoring": "Контроль HbA1c через 3 месяца, контроль функции почек (КК) не реже 1 раза в год",
+      "expected_verdict": "correct",
+      "expected_error_rule_ids": [],
+      "expected_source": "Клинические рекомендации СД2 2019 — метформин является препаратом первой линии; Видаль — Метформин: начальная доза 500 мг 2 раза/сут"
+    },
+    {
+      "answer_id": "ans_dm2_002_a",
+      "patient_id": "p_dm2_002",
+      "student_name": "Студент А",
+      "prescription": "Метформин 500 мг 2 раза в сутки (1000 мг/сут)",
+      "monitoring": "Контроль HbA1c, контроль функции почек",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["metformin_contra_001"],
+      "expected_source": "Видаль — Метформин: противопоказан при клинически выраженных заболеваниях почек; при eGFR <30 мл/мин применение противопоказано"
+    },
+    {
+      "answer_id": "ans_dm2_003_a",
+      "patient_id": "p_dm2_003",
+      "student_name": "Студент А",
+      "prescription": "Метформин 500 мг 2 раза в сутки (1000 мг/сут)",
+      "monitoring": "Контроль HbA1c, контроль функции почек",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["metformin_ddi_002"],
+      "expected_source": "Видаль — Метформин: при одновременном применении с йодсодержащими контрастными веществами риск контраст-индуцированной нефропатии и лактат-ацидоза"
+    },
+    {
+      "answer_id": "ans_dm2_004_a",
+      "patient_id": "p_dm2_004",
+      "student_name": "Студент А",
+      "prescription": "Метронидазол 500 мг 3 раза в сутки + омепразол 20 мг 2 раза в сутки + амоксициллин 1000 мг 2 раза в сутки, 14 дней",
+      "monitoring": "Контроль симптомов, контроль МНО",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["metronidazole_ddi_002"],
+      "expected_source": "Видаль — Омепразол: мониторинг МНО при совместном применении с варфарином; Метронидазол: взаимодействие с варфарином"
+    },
+    {
+      "answer_id": "ans_dm2_005_a",
+      "patient_id": "p_dm2_005",
+      "student_name": "Студент А",
+      "prescription": "Глибенкламид 5 мг 1 раз в сутки",
+      "monitoring": "Контроль HbA1c, контроль глюкозы",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["glibenclamide_dose_001"],
+      "expected_source": "Видаль — Глибенкламид: риск гипогликемии, особенно у пожилых; клинические рекомендации СД2 2019 — ограничения у пожилых"
+    },
+    {
+      "answer_id": "ans_dm2_005_b",
+      "patient_id": "p_dm2_005",
+      "student_name": "Студент Б",
+      "prescription": "Метформин 1000 мг 2 раза в сутки (2000 мг/сут)",
+      "monitoring": "Контроль HbA1c, контроль функции почек",
+      "expected_verdict": "correct",
+      "expected_error_rule_ids": [],
+      "expected_source": "Клинические рекомендации СД2 2019 — метформин при СД2; Видаль — Метформин: дозирование"
+    },
+    {
+      "answer_id": "ans_dm2_006_a",
+      "patient_id": "p_dm2_006",
+      "student_name": "Студент А",
+      "prescription": "Инсулин гларгин 10 ЕД 1 раз в сутки",
+      "monitoring": "Контроль HbA1c, контроль глюкозы, контроль массы тела и отеков",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["insulin_glargine_ddi_001"],
+      "expected_source": "Видаль — Инсулин гларгин: взаимодействие с тиазолидиндионами (пиоглитазон) — риск задержки жидкости и сердечной недостаточности"
+    },
+    {
+      "answer_id": "ans_ag_005_a",
+      "patient_id": "p_ag_005",
+      "student_name": "Студент А",
+      "prescription": "Эплеренон 50 мг 1 раз в сутки",
+      "monitoring": "Контроль калия, контроль функции почек",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["eplerenone_contra_001", "amkr_contra_001"],
+      "expected_source": "Видаль — Эплеренон: не следует применять тройную комбинацию с иАПФ/АРА II; риск гиперкалиемии при почечной недостаточности"
+    },
+    {
+      "answer_id": "ans_ag_006_a",
+      "patient_id": "p_ag_006",
+      "student_name": "Студент А",
+      "prescription": "Небиволол 5 мг 1 раз в сутки",
+      "monitoring": "Контроль АД, контроль ЧСС",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["nebivolol_ddi_001"],
+      "expected_source": "Видаль — Верапамил: одновременное применение с бета-адреноблокаторами повышает риск брадикардии, AV-блокады, выраженной гипотензии"
+    },
+    {
+      "answer_id": "ans_ag_007_a",
+      "patient_id": "p_ag_007",
+      "student_name": "Студент А",
+      "prescription": "Периндоприл 8 мг 1 раз в сутки",
+      "monitoring": "Контроль АД, контроль калия, контроль креатинина",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["perindopril_ddi_001"],
+      "expected_source": "Видаль — Кандесартан: не рекомендуется двойная блокада РААС (иАПФ + алискирен)"
+    },
+    {
+      "answer_id": "ans_ag_008_a",
+      "patient_id": "p_ag_008",
+      "student_name": "Студент А",
+      "prescription": "Лозартан 50 мг 1 раз в сутки",
+      "monitoring": "Контроль АД, контроль калия, контроль креатинина",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["acei_arb_ddi_001"],
+      "expected_source": "Видаль — Кандесартан: не рекомендуется двойная блокада РААС (АРА II + иАПФ)"
+    },
+    {
+      "answer_id": "ans_dm2_007_a",
+      "patient_id": "p_dm2_007",
+      "student_name": "Студент А",
+      "prescription": "Эмпаглифлозин 10 мг 1 раз в сутки",
+      "monitoring": "Контроль HbA1c, контроль глюкозы",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["empagliflozin_contra_001"],
+      "expected_source": "Видаль — Эмпаглифлозин: у пациентов с почечной недостаточностью (eGFR <45) эффективность снижена; клинические рекомендации СД2 2019 — ограничения при ХБП"
+    },
+    {
+      "answer_id": "ans_dm2_008_a",
+      "patient_id": "p_dm2_008",
+      "student_name": "Студент А",
+      "prescription": "Саксаглиптин 5 мг 1 раз в сутки",
+      "monitoring": "Контроль HbA1c",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["saxagliptin_dose_001"],
+      "expected_source": "Видаль — Саксаглиптин: при КК <45 мл/мин доза должна быть снижена до 2.5 мг/сут"
+    },
+    {
+      "answer_id": "ans_dm2_009_a",
+      "patient_id": "p_dm2_009",
+      "student_name": "Студент А",
+      "prescription": "Канаглифлозин 300 мг 1 раз в сутки",
+      "monitoring": "Контроль HbA1c, контроль глюкозы",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["canagliflozin_dose_001"],
+      "expected_source": "Видаль — Канаглифлозин: у пациентов с eGFR <60 мл/мин не рекомендуется начинать терапию; максимальная доза при eGFR 45–60 — 100 мг/сут"
+    },
+    {
+      "answer_id": "ans_dm2_010_a",
+      "patient_id": "p_dm2_010",
+      "student_name": "Студент А",
+      "prescription": "Гликлазид МВ 60 мг 1 раз в сутки",
+      "monitoring": "Контроль HbA1c, контроль глюкозы",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["gliclazide_ddi_001"],
+      "expected_source": "Видаль — Гликлазид: взаимодействие с циметидином (усиление гипогликемического действия); клинические рекомендации СД2 2019 — выбор ПССП с учётом взаимодействий"
+    },
+    {
+      "answer_id": "ans_ulcer_006_a",
+      "patient_id": "p_ulcer_006",
+      "student_name": "Студент А",
+      "prescription": "Тетрациклин 500 мг 4 раза в сутки + омепразол 20 мг 2 раза в сутки + висмута трикалия дицитрат 120 мг 4 раза в сутки + метронидазол 500 мг 3 раза в сутки, 10 дней",
+      "monitoring": "Контроль симптомов",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["tetracycline_ddi_001"],
+      "expected_source": "Видаль — Тетрациклин: образует неактивные хелаты с препаратами железа, нарушается всасывание"
+    },
+    {
+      "answer_id": "ans_ulcer_007_a",
+      "patient_id": "p_ulcer_007",
+      "student_name": "Студент А",
+      "prescription": "Кларитромицин 500 мг 2 раза в сутки + амоксициллин 1000 мг 2 раза в сутки + омепразол 20 мг 2 раза в сутки, 14 дней",
+      "monitoring": "Контроль симптомов, контроль АЛТ/АСТ",
+      "expected_verdict": "incorrect",
+      "expected_error_rule_ids": ["clarithromycin_ddi_002"],
+      "expected_source": "Видаль — Кларитромицин: ингибитор CYP3A4, взаимодействие с колхицином (риск токсичности)"
+    }
+  ]
+}

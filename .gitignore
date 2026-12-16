@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+mlruns/
+mlflow.db
+*.ipynb_checkpoints/
+airflow_home/
+
+artifacts/traces.jsonl
