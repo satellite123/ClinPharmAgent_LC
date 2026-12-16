@@ -109,7 +109,7 @@ def main():
         "meta": {
             "date": datetime.now(timezone.utc).isoformat(),
             "git_commit": git("rev-parse", "--short", "HEAD"),
-            "git_dirty": bool(git("status", "--porcelain")),
+            "git_dirty": bool(git("status", "--porcelain", "--", ".", ":(exclude)artifacts")),
             "python": platform.python_version(),
             "eval_file": EVAL_PATH.name, "eval_sha256": sha256(EVAL_PATH),
             "extractor": args.extractor,
