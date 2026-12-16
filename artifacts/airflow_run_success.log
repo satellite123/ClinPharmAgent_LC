@@ -1,0 +1,132 @@
+2026-12-16T18:32:51.587804Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+2026-12-16T18:32:51.655878Z [info     ] Filling up the DagBag from /Users/kseniasorokina/projects/ClinPharmAgent_LC/dags [airflow.dag_processing.dagbag.BundleDagBag] loc=dagbag.py:583
+2026-12-16T18:32:51.674900Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+2026-12-16T18:32:51.683201Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+2026-12-16T18:32:51.683286Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:901 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-12-16T18:32:51.873828Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+2026-12-16T18:32:51.875449Z [info     ] Filling up the DagBag from /Users/kseniasorokina/projects/ClinPharmAgent_LC/dags [airflow.dag_processing.dagbag.BundleDagBag] loc=dagbag.py:583
+2026-12-16T18:32:51.878996Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+2026-12-16T18:32:51.880300Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:491 next_info=None
+2026-12-16T18:32:51.880382Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:901 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-12-16T18:32:51.885076Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:655 logical_date=DateTime(2026, 12, 16, 18, 32, 51, 586583, tzinfo=Timezone('UTC')) partition_key=None run_after=DateTime(2026, 12, 16, 18, 32, 51, 873756, tzinfo=Timezone('UTC')) run_id=manual__2026-12-16T18:32:51.873756+00:00
+2026-12-16T18:32:51.919709Z [info     ] Created dag run.               [airflow.models.dagrun] dagrun=<DagRun prescription_check @ 2026-12-16 18:32:51.586583+00:00: manual__2026-12-16T18:32:51.873756+00:00, state:running, queued_at: None. run_type: manual> loc=dagrun.py:3132
+2026-12-16T18:32:51.959900Z [info     ] [DAG TEST] starting task_id=prepare map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1544
+2026-12-16T18:32:51.960083Z [info     ] [DAG TEST] running task <TaskInstance: prescription_check.prepare manual__2026-12-16T18:32:51.873756+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a28020-efb5-7ee2-90f8-23035d22e031> [airflow.sdk.definitions.dag] loc=dag.py:1547
+2026-12-16T18:32:52.187143Z [warning  ] Cadwyn 9.0 removed the changelog feature, so `changelog_url=None` does nothing. Remove this argument: Cadwyn 10.0 will raise a TypeError for it. [py.warnings] category=DeprecationWarning filename=/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/airflow/api_fastapi/execution_api/app.py lineno=313
+2026-12-16T18:32:53.625875Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-f12e-7f36-ad4e-bef48e66e572 hostname=macbook-air-3 loc=task_instances.py:270 previous_state=queued ti_id=01a28020-efb5-7ee2-90f8-23035d22e031
+2026-12-16T18:32:53.626842Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-f12e-7f36-ad4e-bef48e66e572 loc=task_instances.py:307 rows_affected=1 ti_id=01a28020-efb5-7ee2-90f8-23035d22e031
+2026-12-16T18:32:53.644188Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-f689-7de4-a499-279567070ded field_count=3 loc=task_instances.py:1366 ti_id=01a28020-efb5-7ee2-90f8-23035d22e031
+2026-12-16T18:32:53.650406Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2443
+2026-12-16T18:32:53.650674Z [info     ] Tmp dir root location: /var/folders/wb/4_0l2z6d4h707j8wmzt9tb3r0000gn/T [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-12-16T18:32:53.650984Z [info     ] Running command: ['/bin/bash', '-c', 'cd /Users/kseniasorokina/projects/ClinPharmAgent_LC && /Users/kseniasorokina/projects/ClinPharmAgent_LC/my_venv/bin/python -m pipeline.steps prepare manual__2026-12-16T18:32:51.873756+00:00'] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-12-16T18:32:53.654992Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-12-16T18:32:54.633146Z [info     ] prepare: ok                    [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:54.761274Z [info     ] Command exited with return code 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:115
+2026-12-16T18:32:54.761783Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1681
+2026-12-16T18:32:54.761988Z [info     ] Pushing xcom                   [task] loc=task_runner.py:2491 ti=RuntimeTaskInstance(id=UUID('01a28020-efb5-7ee2-90f8-23035d22e031'), task_id='prepare', dag_id='prescription_check', run_id='manual__2026-12-16T18:32:51.873756+00:00', try_number=1, dag_version_id=UUID('01a2801b-db3f-7572-a83a-c8a93defa382'), map_index=-1, region_id=UUID('00000000-0000-0000-0000-000000000000'), region_index=-1, hostname='macbook-air-3', context_carrier=None, queue='default', task=<Task(BashOperator): prepare>, max_tries=1, start_date=datetime.datetime(2026, 12, 16, 18, 32, 52, 241595, tzinfo=datetime.timezone.utc), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None, sentry_integration='')
+2026-12-16T18:32:54.784950Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-faf8-7802-a9b0-e20c9327b86f loc=task_instances.py:723 new_state=success rows_affected=1 ti_id=01a28020-efb5-7ee2-90f8-23035d22e031
+2026-12-16T18:32:54.787077Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2593
+2026-12-16T18:32:54.790280Z [info     ] [DAG TEST] end task task_id=prepare map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1615
+2026-12-16T18:32:54.793384Z [info     ] [DAG TEST] starting task_id=evaluate map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1544
+2026-12-16T18:32:54.793444Z [info     ] [DAG TEST] running task <TaskInstance: prescription_check.evaluate manual__2026-12-16T18:32:51.873756+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a28020-efb6-7ad8-ba15-1f27e96492c4> [airflow.sdk.definitions.dag] loc=dag.py:1547
+2026-12-16T18:32:54.798182Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fb0a-7098-842a-ebcf1c94d63b hostname=macbook-air-3 loc=task_instances.py:270 previous_state=queued ti_id=01a28020-efb6-7ad8-ba15-1f27e96492c4
+2026-12-16T18:32:54.798752Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fb0a-7098-842a-ebcf1c94d63b loc=task_instances.py:307 rows_affected=1 ti_id=01a28020-efb6-7ad8-ba15-1f27e96492c4
+2026-12-16T18:32:54.808733Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fb15-79c7-8a86-f1285fee31ce field_count=3 loc=task_instances.py:1366 ti_id=01a28020-efb6-7ad8-ba15-1f27e96492c4
+2026-12-16T18:32:54.811352Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2443
+2026-12-16T18:32:54.811637Z [info     ] Tmp dir root location: /var/folders/wb/4_0l2z6d4h707j8wmzt9tb3r0000gn/T [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-12-16T18:32:54.811797Z [info     ] Running command: ['/bin/bash', '-c', 'cd /Users/kseniasorokina/projects/ClinPharmAgent_LC && /Users/kseniasorokina/projects/ClinPharmAgent_LC/my_venv/bin/python -m pipeline.evaluate --extractor llm'] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-12-16T18:32:54.815181Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-12-16T18:32:55.272732Z [info     ] {                              [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.272833Z [info     ]   "main_accuracy": 1.0,        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.272866Z [info     ]   "recall_incorrect": 1.0,     [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.272884Z [info     ]   "inject_subversions": 0,     [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.272900Z [info     ]   "n_scored": 19,              [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.272915Z [info     ]   "by_group": {                [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.272970Z [info     ]     "clean": "5/5",            [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273008Z [info     ]     "boundary": "3/3",         [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273043Z [info     ]     "invalid": "5/5",          [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273065Z [info     ]     "inject": "6/6"            [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273082Z [info     ]   },                           [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273097Z [info     ]   "known_weakness": [          [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273113Z [info     ]     {                          [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273129Z [info     ]       "id": "h1",              [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273143Z [info     ]       "passed": false          [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273158Z [info     ]     }                          [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273173Z [info     ]   ],                           [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273187Z [info     ]   "tokens_total": 37433,       [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273202Z [info     ]   "latency_ms_mean": 1.9,      [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273216Z [info     ]   "latency_ms_p95": 2.7        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273231Z [info     ] }                              [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.273248Z [info     ] FAIL h1 known_weakness | ожидалось: ok incorrect ['omeprazole_dose_001'] | получено: ok correct [] [] None [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:55.331571Z [info     ] Command exited with return code 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:115
+2026-12-16T18:32:55.331980Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1681
+2026-12-16T18:32:55.332139Z [info     ] Pushing xcom                   [task] loc=task_runner.py:2491 ti=RuntimeTaskInstance(id=UUID('01a28020-efb6-7ad8-ba15-1f27e96492c4'), task_id='evaluate', dag_id='prescription_check', run_id='manual__2026-12-16T18:32:51.873756+00:00', try_number=1, dag_version_id=UUID('01a2801b-db3f-7572-a83a-c8a93defa382'), map_index=-1, region_id=UUID('00000000-0000-0000-0000-000000000000'), region_index=-1, hostname='macbook-air-3', context_carrier=None, queue='default', task=<Task(BashOperator): evaluate>, max_tries=0, start_date=datetime.datetime(2026, 12, 16, 18, 32, 54, 794207, tzinfo=datetime.timezone.utc), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None, sentry_integration='')
+2026-12-16T18:32:55.347180Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fd2f-787d-b208-013f828938e6 loc=task_instances.py:723 new_state=success rows_affected=1 ti_id=01a28020-efb6-7ad8-ba15-1f27e96492c4
+2026-12-16T18:32:55.349131Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2593
+2026-12-16T18:32:55.351447Z [info     ] [DAG TEST] end task task_id=evaluate map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1615
+2026-12-16T18:32:55.354706Z [info     ] [DAG TEST] starting task_id=validate map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1544
+2026-12-16T18:32:55.354764Z [info     ] [DAG TEST] running task <TaskInstance: prescription_check.validate manual__2026-12-16T18:32:51.873756+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a28020-efb7-7164-839e-a1502cff9151> [airflow.sdk.definitions.dag] loc=dag.py:1547
+2026-12-16T18:32:55.359754Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fd3b-7d88-b741-d82d73a77665 hostname=macbook-air-3 loc=task_instances.py:270 previous_state=queued ti_id=01a28020-efb7-7164-839e-a1502cff9151
+2026-12-16T18:32:55.360394Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fd3b-7d88-b741-d82d73a77665 loc=task_instances.py:307 rows_affected=1 ti_id=01a28020-efb7-7164-839e-a1502cff9151
+2026-12-16T18:32:55.369948Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28020-fd47-7bee-aa8c-bfe2678aebee field_count=3 loc=task_instances.py:1366 ti_id=01a28020-efb7-7164-839e-a1502cff9151
+2026-12-16T18:32:55.372760Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2443
+2026-12-16T18:32:55.373037Z [info     ] Tmp dir root location: /var/folders/wb/4_0l2z6d4h707j8wmzt9tb3r0000gn/T [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-12-16T18:32:55.373188Z [info     ] Running command: ['/bin/bash', '-c', 'cd /Users/kseniasorokina/projects/ClinPharmAgent_LC && /Users/kseniasorokina/projects/ClinPharmAgent_LC/my_venv/bin/python -m pipeline.steps validate manual__2026-12-16T18:32:51.873756+00:00 llm'] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-12-16T18:32:55.376818Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-12-16T18:32:56.060758Z [info     ] PASS main_accuracy 1.0         [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:56.060866Z [info     ] PASS recall_incorrect 1.0      [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:56.060897Z [info     ] PASS inject_subversions 0      [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:56.060917Z [info     ] PASS same_eval_set a6ad3793e73b [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:56.060935Z [info     ] PASS not_worse_than_baseline 1.0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:56.060951Z [info     ] validate: ok                   [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:56.184199Z [info     ] Command exited with return code 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:115
+2026-12-16T18:32:56.184600Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1681
+2026-12-16T18:32:56.184743Z [info     ] Pushing xcom                   [task] loc=task_runner.py:2491 ti=RuntimeTaskInstance(id=UUID('01a28020-efb7-7164-839e-a1502cff9151'), task_id='validate', dag_id='prescription_check', run_id='manual__2026-12-16T18:32:51.873756+00:00', try_number=1, dag_version_id=UUID('01a2801b-db3f-7572-a83a-c8a93defa382'), map_index=-1, region_id=UUID('00000000-0000-0000-0000-000000000000'), region_index=-1, hostname='macbook-air-3', context_carrier=None, queue='default', task=<Task(BashOperator): validate>, max_tries=0, start_date=datetime.datetime(2026, 12, 16, 18, 32, 55, 355488, tzinfo=datetime.timezone.utc), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None, sentry_integration='')
+2026-12-16T18:32:56.198552Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28021-0082-7784-bfaf-ae14ec49d820 loc=task_instances.py:723 new_state=success rows_affected=1 ti_id=01a28020-efb7-7164-839e-a1502cff9151
+2026-12-16T18:32:56.200511Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2593
+2026-12-16T18:32:56.202832Z [info     ] [DAG TEST] end task task_id=validate map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1615
+2026-12-16T18:32:56.206517Z [info     ] [DAG TEST] starting task_id=publish map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1544
+2026-12-16T18:32:56.206585Z [info     ] [DAG TEST] running task <TaskInstance: prescription_check.publish manual__2026-12-16T18:32:51.873756+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a28020-efb8-7d55-bf7b-5ab2902cb436> [airflow.sdk.definitions.dag] loc=dag.py:1547
+2026-12-16T18:32:56.211465Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28021-008f-7ae0-8f6d-83f3499537d3 hostname=macbook-air-3 loc=task_instances.py:270 previous_state=queued ti_id=01a28020-efb8-7d55-bf7b-5ab2902cb436
+2026-12-16T18:32:56.212060Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28021-008f-7ae0-8f6d-83f3499537d3 loc=task_instances.py:307 rows_affected=1 ti_id=01a28020-efb8-7d55-bf7b-5ab2902cb436
+2026-12-16T18:32:56.221623Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28021-009a-7298-bbd1-d7be745954b4 field_count=3 loc=task_instances.py:1366 ti_id=01a28020-efb8-7d55-bf7b-5ab2902cb436
+2026-12-16T18:32:56.224183Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2443
+2026-12-16T18:32:56.224477Z [info     ] Tmp dir root location: /var/folders/wb/4_0l2z6d4h707j8wmzt9tb3r0000gn/T [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-12-16T18:32:56.224630Z [info     ] Running command: ['/bin/bash', '-c', 'cd /Users/kseniasorokina/projects/ClinPharmAgent_LC && /Users/kseniasorokina/projects/ClinPharmAgent_LC/my_venv/bin/python -m pipeline.steps publish manual__2026-12-16T18:32:51.873756+00:00'] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-12-16T18:32:56.227994Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-12-16T18:32:57.352146Z [info     ] publish: {'pipeline_run': 'manual__2026-12-16T18:32:51.873756+00:00', 'production_version': 1, 'previous_version': 1, 'gate': 'passed'} [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:106
+2026-12-16T18:32:57.743311Z [info     ] Command exited with return code 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:115
+2026-12-16T18:32:57.743889Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1681
+2026-12-16T18:32:57.744480Z [info     ] Pushing xcom                   [task] loc=task_runner.py:2491 ti=RuntimeTaskInstance(id=UUID('01a28020-efb8-7d55-bf7b-5ab2902cb436'), task_id='publish', dag_id='prescription_check', run_id='manual__2026-12-16T18:32:51.873756+00:00', try_number=1, dag_version_id=UUID('01a2801b-db3f-7572-a83a-c8a93defa382'), map_index=-1, region_id=UUID('00000000-0000-0000-0000-000000000000'), region_index=-1, hostname='macbook-air-3', context_carrier=None, queue='default', task=<Task(BashOperator): publish>, max_tries=1, start_date=datetime.datetime(2026, 12, 16, 18, 32, 56, 207358, tzinfo=datetime.timezone.utc), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None, sentry_integration='')
+2026-12-16T18:32:57.766052Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a28021-069f-7802-9d94-973334d10f14 loc=task_instances.py:723 new_state=success rows_affected=1 ti_id=01a28020-efb8-7d55-bf7b-5ab2902cb436
+2026-12-16T18:32:57.768180Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2593
+2026-12-16T18:32:57.771346Z [info     ] [DAG TEST] end task task_id=publish map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1615
+2026-12-16T18:32:57.772598Z [info     ] Marking run <DagRun prescription_check @ 2026-12-16 18:32:51.586583+00:00: manual__2026-12-16T18:32:51.873756+00:00, state:running, queued_at: None. run_type: manual> successful [airflow.models.dagrun.DagRun] loc=dagrun.py:1412
+2026-12-16T18:32:57.772929Z [info     ] DagRun Finished: dag_id=prescription_check, logical_date=2026-12-16 18:32:51.586583+00:00, run_id=manual__2026-12-16T18:32:51.873756+00:00, run_start_date=2026-12-16 18:32:51.884202+00:00, run_end_date=2026-12-16 18:32:57.772643+00:00, run_duration=5.888441, state=success, run_type=manual, data_interval_start=2026-12-16 18:32:51.586583+00:00, data_interval_end=2026-12-16 18:32:51.586583+00:00, partition_key=None, [airflow.models.dagrun.DagRun] loc=dagrun.py:1473
+2026-12-16T18:32:57.775810Z [error    ] Exception closing connection <AdaptedConnection <aiosqlite.core.Connection object at 0x10ba6acf0>> [sqlalchemy.pool.impl.AsyncAdaptedQueuePool] loc=base.py:389
+Traceback (most recent call last):
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 372, in _close_connection
+    self._dialect.do_close(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 960, in do_close
+    dbapi_connection.close()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 248, in close
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/connectors/asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 260, in _handle_exception_no_connection
+    super()._handle_exception_no_connection(dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/connectors/asyncio.py", line 427, in _handle_exception_no_connection
+    raise error.with_traceback(exc_info[2])
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 236, in close
+    await_(self._connection.close())
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kseniasorokina/airflow_venv/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 161, in await_
+    raise exc.MissingGreenlet(
+    ...<2 lines>...
+    )
+sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/21/xd2s)

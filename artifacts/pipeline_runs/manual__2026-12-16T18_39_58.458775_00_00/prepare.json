@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "eval/eval_raw.jsonl": "a6ad3793e73b",
+    "rules/rules.json": "753bf80f6052",
+    "rules/class_mapping.json": "26d629408bd9",
+    "rules/patients.json": "1880156639e7",
+    "pipeline/thresholds.json": "08bc73fb41e8"
+  },
+  "eval_cases": 20,
+  "fixtures_sha256": "3b12c96c7078",
+  "backend": "fake",
+  "prompt_version": "extract-v2"
+}

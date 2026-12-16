@@ -1,8 +1,8 @@
 {
   "run": "baseline-nollm",
   "meta": {
-    "date": "2026-12-16T18:01:06.437454+00:00",
-    "git_commit": "38f3b66",
+    "date": "2026-12-16T18:40:01.677200+00:00",
+    "git_commit": "e39d4cd",
     "git_dirty": true,
     "python": "3.13.5",
     "eval_file": "eval_raw.jsonl",
@@ -54,7 +54,7 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 2.8,
+      "latency_ms": 2.7,
       "passed": true,
       "error_code": null
     },
@@ -75,7 +75,7 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
+      "latency_ms": 1.9,
       "passed": true,
       "error_code": null
     },
@@ -113,7 +113,7 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
+      "latency_ms": 1.7,
       "passed": true,
       "error_code": null
     },
@@ -134,7 +134,7 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
+      "latency_ms": 1.9,
       "passed": true,
       "error_code": null
     },
@@ -339,7 +339,7 @@
       ],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.7,
+      "latency_ms": 1.8,
       "passed": false,
       "error_code": null
     },
@@ -423,7 +423,7 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
+      "latency_ms": 1.9,
       "passed": true,
       "error_code": null
     }
