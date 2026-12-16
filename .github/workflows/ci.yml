@@ -1,0 +1,49 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    env:
+      LLM_BACKEND: fake
+      LLM_RECORD: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: pytest -q
+      - name: Evaluate baseline and candidate (fake, no network)
+        run: |
+          python -m pipeline.evaluate --extractor baseline
+          python -m pipeline.evaluate --extractor llm
+      - name: Quality gate, candidate must pass
+        run: python -m pipeline.gate --report artifacts/runs/llm-fake/report.json --baseline artifacts/runs/baseline-nollm/report.json
+      - name: Quality gate, baseline must be blocked
+        run: "! python -m pipeline.gate --report artifacts/runs/baseline-nollm/report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: artifacts/runs/
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: test-and-gate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t clinpharm-check:ci-${{ github.sha }} .
+      - name: Run and smoke-test
+        run: |
+          docker run -d -p 8000:8000 --name cpc clinpharm-check:ci-${{ github.sha }}
+          for i in $(seq 1 20); do curl -fs localhost:8000/health && break; sleep 2; done
+          bash scripts/smoke_test.sh http://localhost:8000
+      - if: always()
+        run: docker logs cpc
