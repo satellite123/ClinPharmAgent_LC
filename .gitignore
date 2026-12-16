@@ -7,5 +7,6 @@ mlruns/
 mlflow.db
 *.ipynb_checkpoints/
 airflow_home/
+.DS_Store
 
 artifacts/traces.jsonl
