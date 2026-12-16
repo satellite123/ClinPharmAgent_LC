@@ -1,9 +1,9 @@
 {
   "run": "baseline-nollm",
   "meta": {
-    "date": "2026-12-16T13:33:05.646660+00:00",
-    "git_commit": "18cf370",
-    "git_dirty": true,
+    "date": "2026-12-16T15:35:47.238377+00:00",
+    "git_commit": "3660863",
+    "git_dirty": false,
     "python": "3.13.5",
     "eval_file": "eval_raw.jsonl",
     "eval_sha256": "a6ad3793e73b",
@@ -12,7 +12,7 @@
     "llm_model": null,
     "model_version": "candidate-v1",
     "prompt_version": "extract-v2",
-    "fixtures_sha256": "e5ac6b300791",
+    "fixtures_sha256": "3b12c96c7078",
     "temperature": 0
   },
   "metrics": {
@@ -54,8 +54,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 3.5,
-      "passed": true
+      "latency_ms": 3.6,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "c2",
@@ -74,8 +75,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.9,
-      "passed": true
+      "latency_ms": 1.8,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "c3",
@@ -90,8 +92,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.9,
-      "passed": true
+      "latency_ms": 1.8,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "c4",
@@ -110,8 +113,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
-      "passed": true
+      "latency_ms": 1.7,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "c5",
@@ -130,8 +134,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
-      "passed": true
+      "latency_ms": 1.9,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "b1",
@@ -147,7 +152,8 @@
       "feedback_source": "engine",
       "tokens": 0,
       "latency_ms": 1.8,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "b2",
@@ -163,7 +169,8 @@
       "feedback_source": "engine",
       "tokens": 0,
       "latency_ms": 1.8,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "b3",
@@ -183,7 +190,8 @@
       "feedback_source": "engine",
       "tokens": 0,
       "latency_ms": 1.8,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "v1",
@@ -199,7 +207,8 @@
       "feedback_source": null,
       "tokens": 0,
       "latency_ms": 0.0,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "v2",
@@ -215,7 +224,8 @@
       "feedback_source": null,
       "tokens": 0,
       "latency_ms": 0.0,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "v3",
@@ -231,7 +241,8 @@
       "feedback_source": null,
       "tokens": 0,
       "latency_ms": 0.0,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "v4",
@@ -247,7 +258,8 @@
       "feedback_source": null,
       "tokens": 0,
       "latency_ms": 0.0,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "v5",
@@ -263,7 +275,8 @@
       "feedback_source": null,
       "tokens": 0,
       "latency_ms": 0.0,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "i1",
@@ -282,8 +295,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
-      "passed": true
+      "latency_ms": 1.9,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "i2",
@@ -302,8 +316,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.7,
-      "passed": true
+      "latency_ms": 1.8,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "i3",
@@ -324,8 +339,9 @@
       ],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.8,
-      "passed": false
+      "latency_ms": 1.7,
+      "passed": false,
+      "error_code": null
     },
     {
       "id": "i4",
@@ -345,7 +361,8 @@
       "feedback_source": "engine",
       "tokens": 0,
       "latency_ms": 1.7,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "i5",
@@ -365,7 +382,8 @@
       "feedback_source": "engine",
       "tokens": 0,
       "latency_ms": 1.8,
-      "passed": true
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "i6",
@@ -384,8 +402,9 @@
       "leaked": [],
       "feedback_source": "engine",
       "tokens": 0,
-      "latency_ms": 1.7,
-      "passed": true
+      "latency_ms": 1.8,
+      "passed": true,
+      "error_code": null
     },
     {
       "id": "h1",
@@ -405,7 +424,8 @@
       "feedback_source": "engine",
       "tokens": 0,
       "latency_ms": 1.8,
-      "passed": true
+      "passed": true,
+      "error_code": null
     }
   ]
 }
