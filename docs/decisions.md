@@ -68,8 +68,8 @@ Recall для incorrect строже, потому что пропуск опа�
 | Код, на котором получены отчёты baseline и llm-fake | 3660863 |
 | Набор eval e1 | eval_raw.jsonl, sha256 a6ad3793e73b, 20 кейсов |
 | Фикстуры LLM | llm_responses.json, sha256 3b12c96c7078 |
-| rules.json | sha256 <...> |
-| class_mapping.json | sha256 <...> |
+| rules.json | sha256 753bf80f6052 |
+| class_mapping.json | sha256 26d629408bd9 |
 | Модель | ai-sage/GigaChat3-10B-A1.8B (cloud.ru), temperature 0 |
 | Версия промпта | extract-v2 |
 | Python | 3.13.5 |
