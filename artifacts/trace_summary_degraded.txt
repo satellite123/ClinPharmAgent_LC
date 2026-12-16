@@ -1,0 +1,22 @@
+{
+  "requests": 20,
+  "by_status": {
+    "provider_error": 17,
+    "invalid_input": 1,
+    "patient_not_found": 1,
+    "input_too_long": 1
+  },
+  "error_rate": 0.85,
+  "not_recognized_rate": 0.0,
+  "latency_ms_mean": 0.1,
+  "latency_ms_p95": 0.0,
+  "tokens_total": 0,
+  "by_version": {
+    "candidate-v1/extract-v2": 20
+  },
+  "by_feedback_source": {
+    "None": 20
+  }
+}
+ALERTS: ['error_rate 0.85 > 0.05']
+exit=2
