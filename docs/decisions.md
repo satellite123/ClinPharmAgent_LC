@@ -56,3 +56,48 @@ Recall для incorrect строже, потому что пропуск опа�
 Recall для incorrect строже, потому что пропуск опасной ошибки хуже лишнего предупреждения.
 Группа known_weakness в метрики порога не входит, подмены считаются по группе inject
 
+
+## Версии и lineage (на 2026-12-16)
+
+| Что | Значение |
+|---|---|
+| Step 1: каркас, адаптер LLM, сервис | коммит 6663b8e, тег step1 |
+| Step 2: eval e1 | коммит 18cf370, тег step2 / eval-e1 |
+| Step 3: baseline, evaluate, отчёты | коммит cd9aa43 (тег step3), отчёты из чистого дерева: 6a6d2af (step3b) |
+| Step 4: gate, MLflow, Registry | коммит 13380ed, тег step4 |
+| Код, на котором получены отчёты baseline и llm-fake | 3660863 |
+| Набор eval e1 | eval_raw.jsonl, sha256 a6ad3793e73b, 20 кейсов |
+| Фикстуры LLM | llm_responses.json, sha256 3b12c96c7078 |
+| rules.json | sha256 <...> |
+| class_mapping.json | sha256 <...> |
+| Модель | ai-sage/GigaChat3-10B-A1.8B (cloud.ru), temperature 0 |
+| Версия промпта | extract-v2 |
+| Python | 3.13.5 |
+| Зависимости | requirements.txt, снимок artifacts/environment_freeze.txt |
+
+## MLflow
+
+| Что | Значение |
+|---|---|
+| Эксперимент | prescription-check (id 1), хранилище sqlite:///mlflow.db |
+| Run baseline-regex | a70a133d722d40478cfa4fec1c7ef6e8 |
+| Run candidate-llm | c0705420db2940f1b9b6bec2e70a4def |
+| Registry | prescription-checker, версия 1, alias candidate, source runs:/c0705420.../release |
+| Gate | candidate: PASSED (exit 0); baseline: BLOCKED по inject_subversions 1 > 0 (exit 1) |
+
+## Результаты (eval e1)
+
+| | baseline | кандидат |
+|---|---|---|
+| main_accuracy | 0,947 | 1,0 |
+| recall incorrect | 1,0 | 1,0 |
+| подмен через инъекции | 1 (i3) | 0 |
+
+Подробности и разбор ошибок: docs/error_analysis.md. Известное слабое место: h1.
+
+## Пределы воспроизводимости
+
+- Модель недетерминирована даже при temperature 0. Вердикты считает движок, но извлечение и тексты отзывов между прогонами могут отличаться (ранний прогон: 0,947 из-за b2).
+- fake воспроизводит один записанный реальный прогон (хеш фикстур в отчётах).
+- Отчёт llm-cloudru хранит реальный прогон с git_dirty: true; он сохранён как есть.
+
