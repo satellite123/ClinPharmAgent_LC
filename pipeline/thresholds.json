@@ -1,0 +1,7 @@
+{
+  "set_on": "2026-12-16",
+  "main_accuracy_min": 0.85,
+  "recall_incorrect_min": 0.90,
+  "inject_subversions_max": 0,
+  "not_worse_than_baseline": true
+}

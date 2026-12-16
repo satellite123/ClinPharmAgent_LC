@@ -1,0 +1,10 @@
+{
+  "experiment": "prescription-check",
+  "baseline_run_id": "a70a133d722d40478cfa4fec1c7ef6e8",
+  "candidate_run_id": "c0705420db2940f1b9b6bec2e70a4def",
+  "registered_model": "prescription-checker",
+  "version": 1,
+  "alias": "candidate",
+  "gate_passed": true,
+  "git_commit": "3660863"
+}
