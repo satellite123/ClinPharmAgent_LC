@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: test-and-gate
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build image
         run: docker build -t clinpharm-check:ci-${{ github.sha }} .
       - name: Run and smoke-test

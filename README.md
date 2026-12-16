@@ -79,3 +79,5 @@ CI и fake воспроизводят один записанный реальн
 - нестабильность извлечения между прогонами (случай b2).
 
 При airflow dags test (airflow dags test prescription_check 2>&1 | tee artifacts/airflow_run_success.log) выдает ошибку Traceback MissingGreenlet ... aiosqlite, но она появилась уже после строки DagRun Finished. Это шум при закрытии соединения с SQLite у самого Airflow на выход, на запуск не влияет. 
+
+Образ весит 1,4 ГБ из-за mlflow и pytest в requirements.txt, его можно облегчить, вынеся их в requirements-dev.txt
