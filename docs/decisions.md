@@ -41,6 +41,10 @@ Recall для incorrect строже, потому что пропуск опа�
 | Python | 3.13.5 |
 | Backend для записи фикстур | cloudru, модель ai-sage/GigaChat3-10B-A1.8B |
 | Версия промпта | extract-v2 |
+| Docker-образ | clinpharm-check:step6 = clinpharm-check:d8c5314 (image id c75ce8249af0), backend fake, порт 8000 |
+| Smoke-test | scripts/smoke_test.sh, лог artifacts/smoke_test_docker.log |
+| Step 6a: сервис, тесты, Dockerfile | коммит d8c5314 |
+
 
 
 ## Порог выпуска (зафиксирован 2026-12-16, до сравнения baseline и кандидата)
