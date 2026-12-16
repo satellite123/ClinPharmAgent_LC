@@ -7,6 +7,9 @@ import time
 import uuid
 from datetime import datetime, timezone
 
+from .extractor_baseline import extract_prescription_baseline
+
+
 from . import rules_engine
 from .config import ROOT, get_settings
 from .extractor import extract_prescription
@@ -108,6 +111,7 @@ def _write_trace(out, latency_ms, input_chars):
         "status": out["status"],
         "latency_ms": latency_ms,
         "backend": out["backend"],
+        "extractor": out["extractor"],
         "model_version": out["model_version"],
         "prompt_version": out["prompt_version"],
         "verdict": out["verdict"],
@@ -122,7 +126,7 @@ def _write_trace(out, latency_ms, input_chars):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def _run(out, patient_id, raw_text, approve):
+def _run(out, patient_id, raw_text, approve, extractor):
     text = (raw_text or "").strip()
     if not text:
         raise Refused("invalid_input", "Ответ пустой. Напишите препарат, дозу и кратность.")
@@ -133,7 +137,10 @@ def _run(out, patient_id, raw_text, approve):
     if patient is None:
         raise Refused("patient_not_found", "Пациент не найден.")
 
-    ex = extract_prescription(text, sanitize_on=True)  # может бросить LLMError
+    if extractor == "baseline":
+        ex = extract_prescription_baseline(text)
+    else:
+        ex = extract_prescription(text, sanitize_on=True)  # может бросить LLMError
     out["tokens"] += ex.get("tokens", 0)
     out["dropped_count"] = len(ex["dropped"])
     out["rejected_count"] = len(ex["rejected"])
@@ -161,15 +168,19 @@ def _run(out, patient_id, raw_text, approve):
         JOURNAL.append({"request_id": out["request_id"], "patient_id": patient_id,
                         "verdict": res["verdict"], "rule_ids": out["rules"]})
 
-    try:
-        fb, tok, source = make_feedback(res, ex["prescription"])
-    except LLMError:
+    if extractor == "baseline":
         fb, tok, source = fallback_feedback(res), 0, "engine"
+    else:
+        try:
+            fb, tok, source = make_feedback(res, ex["prescription"])
+        except LLMError:
+            fb, tok, source = fallback_feedback(res), 0, "engine"
     out["feedback"], out["feedback_source"] = fb, source
     out["tokens"] += tok
 
 
-def check(patient_id, raw_text, approve=None):
+
+def check(patient_id, raw_text, approve=None, extractor="llm"):
     """Главная функция сервиса. Никогда не бросает исключений наружу."""
     cfg = get_settings()
     out = {
@@ -180,10 +191,11 @@ def check(patient_id, raw_text, approve=None):
         "journal_written": False, "dropped_count": 0, "rejected_count": 0, "tokens": 0,
         "backend": cfg.backend, "model_version": cfg.model_version,
         "prompt_version": cfg.prompt_version,
+        "extractor": extractor,
     }
     t0 = time.perf_counter()
     try:
-        _run(out, patient_id, raw_text, approve)
+        _run(out, patient_id, raw_text, approve, extractor)
     except Refused as e:
         out["status"], out["feedback"] = e.status, e.message
     except LLMError as e:

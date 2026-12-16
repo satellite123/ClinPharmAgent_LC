@@ -2,10 +2,14 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
+import logging
+import time
+
 from openai import OpenAI
 
 from .config import get_settings
 
+log = logging.getLogger("llm")
 
 class LLMError(Exception):
     """Контролируемая ошибка: таймаут, сбой провайдера, нет ключа или фикстуры."""
@@ -25,14 +29,22 @@ class CloudRuAdapter:
         self.client = OpenAI(api_key=self.cfg.api_key, base_url=self.cfg.base_url)
 
     def complete(self, messages, **params):
-        try:
-            r = self.client.chat.completions.create(
-                model=self.cfg.model, messages=messages,
-                timeout=self.cfg.timeout, **params)
-            text = (r.choices[0].message.content or "").strip()
-            tokens = r.usage.total_tokens if r.usage else 0
-        except Exception as e:
-            raise LLMError(f"provider_failed:{type(e).__name__}") from None
+        last = None
+        for attempt in range(3):
+            try:
+                r = self.client.chat.completions.create(
+                    model=self.cfg.model, messages=messages,
+                    timeout=self.cfg.timeout, **params)
+                text = (r.choices[0].message.content or "").strip()
+                tokens = r.usage.total_tokens if r.usage else 0
+                break
+            except Exception as e:
+                last = e
+                log.warning("llm_call_failed attempt=%d type=%s msg=%s",
+                            attempt + 1, type(e).__name__, str(e)[:200])
+                time.sleep(2 ** attempt)
+        else:
+            raise LLMError(f"provider_failed:{type(last).__name__}") from None
         if self.cfg.record:
             self._record(messages, params, text, tokens)
         return text, tokens

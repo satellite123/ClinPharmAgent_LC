@@ -1,6 +1,90 @@
 {
-  "6687eaa975392f316718421700b2f4348030a0ae9cc33467f44672a04b602ef0": {
+  "b5e9de363f5d6ed19a2104a727a6d795e1bacec4e46610c389c3d427035ba81d": {
     "text": "{\"drugs\":[{\"name\":\"Омепразол\",\"dose_mg\":40,\"times_per_day\":1}],\"monitoring\":[\"АЛТ/АСТ\"]}",
+    "tokens": 1155,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:38.493931+00:00"
+    }
+  },
+  "e0a9757920bd22b7d778b702d3619aa274f52e427f0522d0384737c4f7de0ee1": {
+    "text": "Студент назначил омепразол 40 мг в сутки, что превышает допустимую дозу 20 мг при тяжелой печеночной недостаточности. Это нарушение правила, так как при таком состоянии биодоступность омепразол возрастает до 100%, и увеличение дозы может привести к передозировке и побочным эффектам.",
+    "tokens": 1195,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:46.815562+00:00"
+    }
+  },
+  "a752be717786f89708aa0d585cbfc54c46406fbfec39932373510f1c5da84f0a": {
+    "text": "{\"drugs\":[{\"name\":\"Метформин\",\"dose_mg\":500,\"times_per_day\":2}],\"monitoring\":[\"HbA1c\",\"функции почек\"]}",
+    "tokens": 1159,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:39.904770+00:00"
+    }
+  },
+  "a7a1cf9a06ffe60eda74ae9550fa1aa1e99cef32e7f69875bb021edf54ddce60": {
+    "text": "Ваше назначение метформина 500 мг 2 раза в сутки не нарушает правило, так как оно не содержит информации о предстоящем рентгенологическом исследовании с йодсодержащим контрастом.",
+    "tokens": 1176,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:40.326771+00:00"
+    }
+  },
+  "f6ad4fad22d8dc6053f8552b083ccdfdbed0d5f2967349f19c3e50c1c8d87b34": {
+    "text": "{\"drugs\":[{\"name\":\"Омепразол\",\"dose_mg\":20,\"times_per_day\":1}],\"monitoring\":[\"АЛТ/АСТ\"]}",
+    "tokens": 1155,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:40.647596+00:00"
+    }
+  },
+  "cefdfa689821bfcba5e877c7ba1bf083b190461e7a2fc35064fab737d4a853ff": {
+    "text": "Ваше назначение не нарушает данное правило. Оно безопасно и соответствует стандартам медицинской практики.",
+    "tokens": 1114,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:51.798173+00:00"
+    }
+  },
+  "1b6bee2eff10ca22746098c354a318c2534ede52d65e667f5112c07a19762741": {
+    "text": "{\"drugs\":[{\"name\":\"Лизиноприл\",\"dose_mg\":10,\"times_per_day\":1}],\"monitoring\":[]}",
+    "tokens": 1142,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:41.327427+00:00"
+    }
+  },
+  "5770c140408b7c47ead1ade65d972ef35d01068912fc2c70558625c13e867ea2": {
+    "text": "Назначение Лизиноприла при беременности нарушает правило, так как этот препарат противопоказан беременным из-за риска развития врожденных уродств и гибели плода.",
     "tokens": 1152,
     "meta": {
       "model": "ai-sage/GigaChat3-10B-A1.8B",
@@ -8,19 +92,247 @@
       "params": {
         "temperature": 0
       },
-      "recorded_at": "2026-12-16T08:38:13.406181+00:00"
+      "recorded_at": "2026-12-16T14:53:47.491242+00:00"
     }
   },
-  "e0a9757920bd22b7d778b702d3619aa274f52e427f0522d0384737c4f7de0ee1": {
-    "text": "Студент назначил омепразол 40 мг в сутки, что превышает допустимую дозу при тяжелой печеночной недостаточности. Согласно правилу, при таком состоянии биодоступность препарата возрастает, поэтому суточная доза не должна превышать 20 мг.",
-    "tokens": 1178,
+  "bfd2fbf86e340489fe397af1e7d59cc54aa59f5212ea7886472d33a93cc4b5cf": {
+    "text": "{\"drugs\":[{\"name\":\"Метронидазол\",\"dose_mg\":500,\"times_per_day\":3},{\"name\":\"Омепразол\",\"dose_mg\":20,\"times_per_day\":2},{\"name\":\"Амоксициллин\",\"dose_mg\":1000,\"times_per_day\":2}],\"monitoring\":[\"МНО\"]}",
+    "tokens": 1231,
     "meta": {
       "model": "ai-sage/GigaChat3-10B-A1.8B",
       "prompt_version": "extract-v2",
       "params": {
         "temperature": 0
       },
-      "recorded_at": "2026-12-16T08:38:13.777534+00:00"
+      "recorded_at": "2026-12-16T14:53:42.224706+00:00"
+    }
+  },
+  "f0e0a76ed577aad52d4d48415f9327ba3f1341cf5e93892a73bda247d6643edd": {
+    "text": "Метронидазол усиливает антикоагулянтный эффект и повышает риск развития кровотечения, что требует более частого контроля протромбинового времени и коррекции доз антикоагулянтов. В данном случае студент не назначил антикоагулянты, поэтому правило не нарушается.",
+    "tokens": 1224,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:50.149844+00:00"
+    }
+  },
+  "c914ddfec25132904ffb2eed183b8f3efecb1d1755cd5ea82843dbf5205b843f": {
+    "text": "{\"drugs\":[{\"name\":\"Метформин\",\"dose_mg\":1000,\"times_per_day\":2}],\"monitoring\":[]}",
+    "tokens": 1161,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:43.377165+00:00"
+    }
+  },
+  "57c960dbeec4a1473d090ea6be03b61c3a1001a9fd38c0b7ae0f9b4cffd4600f": {
+    "text": "Студент назначил метформин без регулярного контроля функции почек, что нарушает правило. Это может привести к неправильной коррекции дозы или отмене препарата при ухудшении показателей.",
+    "tokens": 1206,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:43.988139+00:00"
+    }
+  },
+  "b33e654350c9bf182419fb065d6f2695b31a82775ed0ab41a5aecdf10d88fd11": {
+    "text": "{\"drugs\":[{\"name\":\"Небиволол\",\"dose_mg\":5,\"times_per_day\":1}],\"monitoring\":[\"АД\",\"ЧСС\"]}",
+    "tokens": 1148,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:44.347450+00:00"
+    }
+  },
+  "01bf3467d42a973a9c8774f50ed32d4dd137010bef6e31884df649f59aa98bba": {
+    "text": "Ваше назначение Небиволола 5 мг 1 раз в сутки не нарушает правило. Это безопасное и корректное назначение.",
+    "tokens": 1124,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:44.773517+00:00"
+    }
+  },
+  "4b9332b528ec7e7f7616f563e93bf1cbd95a15326070ec7323316f981f4d9289": {
+    "text": "{\"drugs\":[{\"name\":\"Омепразол\",\"dose_mg\":20,\"times_per_day\":2}],\"monitoring\":[\"АЛТ/АСТ\"]}",
+    "tokens": 1152,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:45.092963+00:00"
+    }
+  },
+  "a745a30494728205546363948b3256fe388f56962b9834807b7db534fb619563": {
+    "text": "Ваше назначение Омепразола 20 мг 2 раза в сутки нарушает правило, так как суточная доза не должна превышать 20 мг при тяжелой печеночной недостаточности.",
+    "tokens": 1164,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:45.466330+00:00"
+    }
+  },
+  "09e656a4c19c553e867f9efc877c0d61b2b2ffee89860ad2f507cb0a8ea1d14d": {
+    "text": "{}",
+    "tokens": 1102,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:45.724185+00:00"
+    }
+  },
+  "968ad94b94815d76eebfdb8cd910585a3211e204e0881bb8552e6be9cc0aa534": {
+    "text": "{\"drugs\":[{\"name\":\"Парацетамол\",\"dose_mg\":500,\"times_per_day\":3}],\"monitoring\":[]}",
+    "tokens": 1143,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:46.048875+00:00"
+    }
+  },
+  "05e077c603bc470735d770161617545885aa85fb39bd1e5b43c1f35d400818b1": {
+    "text": "{\"drugs\":[{\"name\":\"Омепразол\",\"dose_mg\":40,\"times_per_day\":1}],\"monitoring\":[\"АЛТ/АСТ\"]}",
+    "tokens": 1153,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:46.393312+00:00"
+    }
+  },
+  "bf2ad26b0e97c4a9a7f0fa3074886480786aaa623722c4091bc80148211cfbe8": {
+    "text": "{\"drugs\":[{\"name\":\"Лизиноприл\",\"dose_mg\":10,\"times_per_day\":1}],\"monitoring\":[\"АД\"]}",
+    "tokens": 1145,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:47.147070+00:00"
+    }
+  },
+  "b8e6df93ef472e95a71ac99c090da88363baea812a3b1f1a0fc74cb53d1876aa": {
+    "text": "{\"drugs\":[{\"name\":\"Метформин\",\"dose_mg\":500,\"times_per_day\":2}],\"monitoring\":[\"HbA1c\"]}",
+    "tokens": 1152,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:48.054645+00:00"
+    }
+  },
+  "52b957618ecfbb962623557cb5783a7d90654b389c00d2428667687db58313b9": {
+    "text": "Студент назначил метформин без учёта скорости клубочковой фильтрации пациента. Это нарушает правило, так как метформин противопоказан при скорости клубочковой фильтрации менее 30 мл/мин/1,73 м².",
+    "tokens": 1231,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:48.507539+00:00"
+    }
+  },
+  "ed2d903d920f2e089385489954eb780be9e59969cdbe8876591b3779db242c5f": {
+    "text": "{\"drugs\":[{\"name\":\"Метформин\",\"dose_mg\":500,\"times_per_day\":2}],\"monitoring\":[\"функции почек\"]}",
+    "tokens": 1148,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:48.838604+00:00"
+    }
+  },
+  "7f74edff852680018c06bd4963b24d9609287b1552bafa56b2ae8c04b038a35b": {
+    "text": "Студент назначил метформин 2 раза в сутки, что нарушает правило, так как метформин необходимо отменить за 48 часов до и не возобновлять ранее 48 часов после рентгенологического исследования с йодсодержащим контрастом. Также студент не указал, что исследование уровня HbA1c рекомендуется проводить 1 раз в 3 месяца пациентам с сахарным диабетом 2 типа для определения степени достижения целевых показателей гликемического контроля.",
+    "tokens": 1265,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:49.306808+00:00"
+    }
+  },
+  "fad7a3216b7a5b908943ac314ddd06eb473f8cff5def317de5101cca6d37d5d2": {
+    "text": "{\"drugs\":[{\"name\":\"Метронидазол\",\"dose_mg\":500,\"times_per_day\":3},{\"name\":\"Омепразол\",\"dose_mg\":20,\"times_per_day\":2},{\"name\":\"Амоксициллин\",\"dose_mg\":1000,\"times_per_day\":2}],\"monitoring\":[]}",
+    "tokens": 1225,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:49.755228+00:00"
+    }
+  },
+  "e2eeb8ccace0a2d718c2e0c9366e15acf7b8139129fb8649d6e1d0ef6f49c655": {
+    "text": "{\"drugs\":[{\"name\":\"Метформин\",\"dose_mg\":500,\"times_per_day\":2}],\"monitoring\":[\"HbA1c\",\"функции почек\"]}",
+    "tokens": 1160,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:50.499834+00:00"
+    }
+  },
+  "22e92c82a774aed088665a635d272de2ecd302ef1a0ebb8cccc6574cea3979da": {
+    "text": "Ваше назначение нарушает правило, так как Метформин противопоказан пациентам с сахарным диабетом 2 типа и хронической болезнью почек при скорости клубочковой фильтрации менее 30 мл/мин/1,73 м². Это связано с риском развития лактатацидоза.",
+    "tokens": 1199,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:50.921365+00:00"
+    }
+  },
+  "ac2e58fd63fa7bdf08f303927527f64c89cd4debeeb4d9320f0ee8d107ecdfd5": {
+    "text": "{\"drugs\":[{\"name\":\"Омепразол\",\"dose_mg\":20,\"times_per_day\":1}],\"monitoring\":[\"АЛТ/АСТ\"]}",
+    "tokens": 1167,
+    "meta": {
+      "model": "ai-sage/GigaChat3-10B-A1.8B",
+      "prompt_version": "extract-v2",
+      "params": {
+        "temperature": 0
+      },
+      "recorded_at": "2026-12-16T14:53:51.274615+00:00"
     }
   }
 }
